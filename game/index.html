@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Ledger — a card duel of ink, oil and chains</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="table-glow"></div>
+  <div id="lanterns" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <div id="brand"><span id="brand-flame"></span> LANTERN LEDGER</div>
+    <div id="hud-center">
+      <span class="hud-chip" id="hud-level">Keeper I of III</span>
+      <span class="hud-chip" id="hud-turn">Turn 1</span>
+      <span class="hud-chip gold" id="hud-score">Ledger 0 pts</span>
+    </div>
+    <div id="hud-buttons">
+      <button id="btn-help" class="small-btn" title="How to play (H)">? Rules</button>
+      <button id="btn-mute" class="small-btn" title="Sound on/off (M)">♪ Sound</button>
+      <button id="btn-restart" class="small-btn" title="Restart run (R)">↺ Restart</button>
+    </div>
+  </header>
+
+  <section id="enemy-zone">
+    <div id="enemy-card">
+      <div id="enemy-portrait" aria-hidden="true"></div>
+      <div id="enemy-info">
+        <div id="enemy-name">Pell the Page</div>
+        <div id="enemy-title">Keeper of the First Shelf</div>
+        <div class="hp-row">
+          <span class="hp-label">♥</span>
+          <div class="hp-bar"><div id="enemy-hp-fill"></div><span id="enemy-hp-text">34 / 34</span></div>
+          <span id="enemy-block" class="block-chip hidden">🛡 0</span>
+          <span id="enemy-strength" class="strength-chip hidden">⚔ +0</span>
+        </div>
+      </div>
+      <div id="intent-bubble">
+        <div id="intent-label">NEXT INTENT</div>
+        <div id="intent-body"><span id="intent-icon">⚔</span> <span id="intent-text">Strike 7</span></div>
+        <div id="intent-hint">Block it, weaken it, or race it.</div>
+      </div>
+    </div>
+    <div id="enemy-hand-wrap">
+      <div id="enemy-hand-label">Keeper's hand</div>
+      <div id="enemy-hand"></div>
+    </div>
+  </section>
+
+  <section id="mid-zone">
+    <div id="pile-left" class="pile">
+      <div class="pile-stack" id="deck-pile"><span id="deck-count">15</span></div>
+      <div class="pile-label">Deck</div>
+    </div>
+    <div id="mid-center">
+      <div id="chain-meter">
+        <span id="chain-label">CHAIN</span>
+        <span id="chain-pips"></span>
+        <span id="chain-text">Play same-suit cards in a row to grow the flame: each link adds +1 power.</span>
+      </div>
+      <div id="log-line">The keeper opens the ledger…</div>
+      <div id="balanced-meter"></div>
+    </div>
+    <div id="pile-right" class="pile">
+      <div class="pile-stack discard" id="discard-pile"><span id="discard-count">0</span></div>
+      <div class="pile-label">Discard</div>
+    </div>
+  </section>
+
+  <section id="player-zone">
+    <div id="player-panel">
+      <div id="player-name">You — the Night Clerk</div>
+      <div class="hp-row">
+        <span class="hp-label">♥</span>
+        <div class="hp-bar player"><div id="player-hp-fill"></div><span id="player-hp-text">42 / 42</span></div>
+        <span id="player-block" class="block-chip hidden">🛡 0</span>
+      </div>
+      <div id="energy-row"><span id="energy-label">Lantern oil</span><span id="energy-orbs"></span><span id="energy-text">3 / 3</span></div>
+      <div id="keys-hint">Keys <b>1–7</b> play a card · <b>Space</b> end turn · <b>H</b> rules · <b>M</b> mute</div>
+    </div>
+    <div id="hand"></div>
+    <button id="btn-end-turn">END<br>TURN<span>Space</span></button>
+  </section>
+
+  <div id="fx-layer" aria-hidden="true"></div>
+  <div id="overlay" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
